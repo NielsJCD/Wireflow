@@ -1,0 +1,85 @@
+import { SidebarPanel } from "../panels/sidebar_panel.slint";
+
+export component Sidebar inherits Rectangle {
+    in property <int> active-panel: 0;
+    in property <length> sidebar-width: 250px;
+    callback resize-requested(delta: length);
+
+    width: sidebar-width;
+    vertical-stretch: 1;
+    background: #252526;
+    property <length> previous-width-change: 0px;
+
+    VerticalLayout {
+        width: parent.width - 4px;
+        height: parent.height;
+
+        if (root.active-panel == 0) : SidebarPanel {
+            heading: "EXPLORER";
+            message: "Gestion du projet";
+        }
+        if (root.active-panel == 1) : SidebarPanel {
+            heading: "NODES";
+            message: "Bibliothèque de nœuds";
+        }
+        if (root.active-panel == 2) : SidebarPanel {
+            heading: "SCRIPTS";
+            message: "Gestion des scripts";
+        }
+        if (root.active-panel == 3) : SidebarPanel {
+            heading: "HARDWARE";
+            message: "Gestion des microcontrôleurs";
+        }
+        if (root.active-panel == 4) : SidebarPanel {
+            heading: "SIMULATION";
+            message: "Composants virtuels";
+        }
+        if (root.active-panel == 5) : SidebarPanel {
+            heading: "PCB DESIGNER";
+            message: "Conception électronique";
+        }
+        if (root.active-panel == 6) : SidebarPanel {
+            heading: "SOURCE CONTROL";
+            message: "Gestion Git";
+        }
+        if (root.active-panel == 7) : SidebarPanel {
+            heading: "RUN & DEBUG";
+            message: "Compilation et débogage";
+        }
+        if (root.active-panel == 8) : SidebarPanel {
+            heading: "EXTENSIONS";
+            message: "Gestion des extensions";
+        }
+        if (root.active-panel == 9) : SidebarPanel {
+            heading: "SETTINGS";
+            message: "Paramètres de Wireflow";
+        }
+    }
+
+    Rectangle {
+        x: parent.width - 4px;
+        width: 4px;
+        height: parent.height;
+        background: resize-area.has-hover ? #00a8e8 : #383838;
+
+        resize-area := TouchArea {
+            width: parent.width;
+            height: parent.height;
+            property <length> previous-x: 0px;
+            pointer-event(event) => {
+                if (event.kind == PointerEventKind.down) {
+                    self.previous-x = self.mouse-x;
+                    root.previous-width-change = 0px;
+                } else if (event.kind == PointerEventKind.up) {
+                    root.previous-width-change = 0px;
+                }
+            }
+            moved => {
+                let delta = self.mouse-x - self.previous-x + root.previous-width-change;
+                self.previous-x = self.mouse-x;
+                root.previous-width-change = delta;
+                root.resize-requested(delta);
+            }
+        }
+    }
+}

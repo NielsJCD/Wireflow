@@ -1,13 +1,166 @@
-import { VerticalBox } from "std-widgets.slint";
+import { ActivityBar } from "components/activity_bar.slint";
+import { Sidebar } from "components/sidebar.slint";
 
 export component AppWindow inherits Window {
     title: "Wireflow";
-    width: 400px;
-    height: 300px;
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    min-width: 760px;
+    min-height: 520px;
+    background: #1e1e1e;
 
-    VerticalBox {
-        Text {
-            text: "Wireflow";
+    property <int> active-panel: 0;
+    property <bool> sidebar-open: true;
+    property <length> sidebar-width: 250px;
+
+    function choose-panel(panel: int) {
+        if (root.active-panel == panel && root.sidebar-open) {
+            root.sidebar-open = false;
+        } else {
+            root.active-panel = panel;
+            root.sidebar-open = true;
+        }
+    }
+
+    VerticalLayout {
+        spacing: 0px;
+
+        Rectangle {
+            height: 36px;
+            background: #202020;
+
+            HorizontalLayout {
+                padding-left: 14px;
+                padding-right: 14px;
+                spacing: 12px;
+
+                Text {
+                    text: "WIRE­FLOW";
+                    color: #cccccc;
+                    font-size: 13px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+
+                Rectangle { horizontal-stretch: 1; background: transparent; }
+
+                Text {
+                    text: "Environnement de développement";
+                    color: #858585;
+                    font-size: 12px;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 0px;
+            vertical-stretch: 1;
+
+            ActivityBar {
+                active-panel: root.active-panel;
+                select-panel(panel) => { root.choose-panel(panel); }
+            }
+
+            if (root.sidebar-open) : Sidebar {
+                active-panel: root.active-panel;
+                sidebar-width: root.sidebar-width;
+                resize-requested(delta) => {
+                    root.sidebar-width = min(450px, max(180px, root.sidebar-width + delta));
+                }
+            }
+
+            Rectangle {
+                horizontal-stretch: 1;
+                background: #1e1e1e;
+
+                VerticalLayout {
+                    padding: 18px;
+                    spacing: 10px;
+
+                    Text {
+                        text: "Espace de travail";
+                        color: #cccccc;
+                        font-size: 16px;
+                        font-weight: 600;
+                        height: 26px;
+                    }
+
+                    Rectangle {
+                        vertical-stretch: 1;
+                        background: #1e1e1e;
+                        border-color: #2d2d2d;
+                        border-width: 1px;
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            height: 150px;
+            background: #1e1e1e;
+            border-color: #383838;
+            border-width: 1px;
+
+            VerticalLayout {
+                spacing: 0px;
+
+                Rectangle {
+                    height: 32px;
+                    background: #202020;
+                    HorizontalLayout {
+                        padding-left: 16px;
+                        spacing: 20px;
+                        Text {
+                            text: "CONSOLE";
+                            color: #cccccc;
+                            font-size: 11px;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            text: "PROBLÈMES";
+                            color: #858585;
+                            font-size: 11px;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                Rectangle {
+                    vertical-stretch: 1;
+                    background: transparent;
+                    Text {
+                        text: "La sortie de compilation apparaîtra ici.";
+                        x: 16px;
+                        y: 16px;
+                        color: #858585;
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            height: 22px;
+            background: #007acc;
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                Text {
+                    text: "Wireflow";
+                    color: #ffffff;
+                    font-size: 11px;
+                    vertical-alignment: center;
+                }
+                Rectangle { horizontal-stretch: 1; background: transparent; }
+                Text {
+                    text: "Prêt";
+                    color: #ffffff;
+                    font-size: 11px;
+                    vertical-alignment: center;
+                }
+            }
         }
     }
 }

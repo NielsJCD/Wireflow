@@ -1,0 +1,114 @@
+component ActivityItem inherits Rectangle {
+    in property <string> label;
+    in property <image> icon;
+    in property <bool> selected: false;
+    callback activated();
+
+    horizontal-stretch: 1;
+    height: 46px;
+    background: touch.has-hover ? #292929 : transparent;
+
+    if (selected) : Rectangle {
+        x: 0px;
+        y: 10px;
+        width: 2px;
+        height: 26px;
+        background: #00a8e8;
+    }
+
+    Image {
+        width: 22px;
+        height: 22px;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        source: root.icon;
+        image-fit: contain;
+        opacity: root.selected ? 1 : 0.72;
+    }
+
+    touch := TouchArea {
+        width: parent.width;
+        height: parent.height;
+        clicked => { root.activated(); }
+        Tooltip { text: @markdown("\{root.label}"); }
+    }
+}
+
+export component ActivityBar inherits Rectangle {
+    in property <int> active-panel: 0;
+    callback select-panel(panel: int);
+
+    width: 50px;
+    vertical-stretch: 1;
+    background: #181818;
+
+    VerticalLayout {
+        spacing: 2px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+
+        ActivityItem {
+            label: "Explorer";
+            icon: @image-url("../assets/icons/explorer.svg");
+            selected: root.active-panel == 0;
+            activated => { root.select-panel(0); }
+        }
+        ActivityItem {
+            label: "Nodes";
+            icon: @image-url("../assets/icons/nodes.svg");
+            selected: root.active-panel == 1;
+            activated => { root.select-panel(1); }
+        }
+        ActivityItem {
+            label: "Scripts";
+            icon: @image-url("../assets/icons/scripts.svg");
+            selected: root.active-panel == 2;
+            activated => { root.select-panel(2); }
+        }
+        ActivityItem {
+            label: "Hardware";
+            icon: @image-url("../assets/icons/hardware.svg");
+            selected: root.active-panel == 3;
+            activated => { root.select-panel(3); }
+        }
+        ActivityItem {
+            label: "Simulation";
+            icon: @image-url("../assets/icons/simulation.svg");
+            selected: root.active-panel == 4;
+            activated => { root.select-panel(4); }
+        }
+        ActivityItem {
+            label: "PCB Designer";
+            icon: @image-url("../assets/icons/pcb.svg");
+            selected: root.active-panel == 5;
+            activated => { root.select-panel(5); }
+        }
+        ActivityItem {
+            label: "Source Control";
+            icon: @image-url("../assets/icons/git.svg");
+            selected: root.active-panel == 6;
+            activated => { root.select-panel(6); }
+        }
+        ActivityItem {
+            label: "Run & Debug";
+            icon: @image-url("../assets/icons/debug.svg");
+            selected: root.active-panel == 7;
+            activated => { root.select-panel(7); }
+        }
+        ActivityItem {
+            label: "Extensions";
+            icon: @image-url("../assets/icons/extensions.svg");
+            selected: root.active-panel == 8;
+            activated => { root.select-panel(8); }
+        }
+
+        Rectangle { vertical-stretch: 1; background: transparent; }
+
+        ActivityItem {
+            label: "Settings";
+            icon: @image-url("../assets/icons/settings.svg");
+            selected: root.active-panel == 9;
+            activated => { root.select-panel(9); }
+        }
+    }
+}
