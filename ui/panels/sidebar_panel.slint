@@ -1,0 +1,40 @@
+export component SidebarPanel inherits Rectangle {
+    in property <string> heading;
+    in property <string> message;
+
+    horizontal-stretch: 1;
+    vertical-stretch: 1;
+    background: #252526;
+
+    VerticalLayout {
+        padding-top: 18px;
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 16px;
+
+        Text {
+            text: root.heading;
+            color: #cccccc;
+            font-size: 12px;
+            font-weight: 700;
+            height: 20px;
+            vertical-alignment: center;
+        }
+
+        Rectangle {
+            width: parent.width;
+            height: 1px;
+            background: #383838;
+        }
+
+        Text {
+            text: root.message;
+            color: #858585;
+            font-size: 13px;
+            vertical-alignment: top;
+            horizontal-stretch: 1;
+        }
+
+        Rectangle { vertical-stretch: 1; background: transparent; }
+    }
+}
