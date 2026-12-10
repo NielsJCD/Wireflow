@@ -1,0 +1,19 @@
+services:
+  postgres:
+    container_name: wireflow_db
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+    ports:
+      - "5434:5434"
+    volumes:
+      - area_data:/var/lib/postgresql/data
+      - ./server/migrations/db_schema.temp.sql:/docker-entrypoint-initdb.d/001-area-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${DB_USER}\" -d \"$${DB_NAME}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
