@@ -1,0 +1,47 @@
+use std::borrow::Cow;
+
+use super::Msg;
+
+pub fn translate(msg: Msg<'_>) -> Cow<'static, str> {
+    match msg {
+        Msg::Hello => "Bonjour le monde !".into(),
+        Msg::Goodbye => "Au revoir !".into(),
+        Msg::ErrorFile(path) => format!("Erreur : Impossible d'ouvrir le fichier '{path}'.").into(),
+        Msg::WindowSubtitle => "Environnement de développement".into(),
+        Msg::Workspace => "Espace de travail".into(),
+        Msg::Console => "CONSOLE".into(),
+        Msg::Problems => "PROBLÈMES".into(),
+        Msg::BuildOutput => "La sortie de compilation apparaîtra ici.".into(),
+        Msg::Ready => "Prêt".into(),
+        Msg::Explorer => "Explorateur".into(),
+        Msg::Nodes => "Nœuds".into(),
+        Msg::Scripts => "Scripts".into(),
+        Msg::Hardware => "Matériel".into(),
+        Msg::Simulation => "Simulation".into(),
+        Msg::PcbDesigner => "Conception PCB".into(),
+        Msg::SourceControl => "Contrôle de code source".into(),
+        Msg::RunDebug => "Exécuter et déboguer".into(),
+        Msg::Extensions => "Extensions".into(),
+        Msg::Settings => "Paramètres".into(),
+        Msg::ExplorerHeading => "EXPLORATEUR".into(),
+        Msg::ExplorerMessage => "Gestion du projet".into(),
+        Msg::NodesHeading => "NŒUDS".into(),
+        Msg::NodesMessage => "Bibliothèque de nœuds".into(),
+        Msg::ScriptsHeading => "SCRIPTS".into(),
+        Msg::ScriptsMessage => "Gestion des scripts".into(),
+        Msg::HardwareHeading => "MATÉRIEL".into(),
+        Msg::HardwareMessage => "Gestion des microcontrôleurs".into(),
+        Msg::SimulationHeading => "SIMULATION".into(),
+        Msg::SimulationMessage => "Composants virtuels".into(),
+        Msg::PcbDesignerHeading => "CONCEPTION PCB".into(),
+        Msg::PcbDesignerMessage => "Conception électronique".into(),
+        Msg::SourceControlHeading => "CONTRÔLE DE CODE SOURCE".into(),
+        Msg::SourceControlMessage => "Gestion Git".into(),
+        Msg::RunDebugHeading => "EXÉCUTION ET DÉBOGAGE".into(),
+        Msg::RunDebugMessage => "Compilation et débogage".into(),
+        Msg::ExtensionsHeading => "EXTENSIONS".into(),
+        Msg::ExtensionsMessage => "Gestion des extensions".into(),
+        Msg::SettingsHeading => "PARAMÈTRES".into(),
+        Msg::SettingsMessage => "Paramètres de Wireflow".into(),
+    }
+}

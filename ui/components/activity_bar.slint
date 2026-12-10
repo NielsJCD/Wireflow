@@ -36,6 +36,7 @@ component ActivityItem inherits Rectangle {
 
 export component ActivityBar inherits Rectangle {
     in property <int> active-panel: 0;
+    in property <[string]> labels;
     callback select-panel(panel: int);
 
     width: 50px;
@@ -48,55 +49,55 @@ export component ActivityBar inherits Rectangle {
         padding-bottom: 8px;
 
         ActivityItem {
-            label: "Explorer";
+            label: root.labels[0];
             icon: @image-url("../assets/icons/explorer.svg");
             selected: root.active-panel == 0;
             activated => { root.select-panel(0); }
         }
         ActivityItem {
-            label: "Nodes";
+            label: root.labels[1];
             icon: @image-url("../assets/icons/nodes.svg");
             selected: root.active-panel == 1;
             activated => { root.select-panel(1); }
         }
         ActivityItem {
-            label: "Scripts";
+            label: root.labels[2];
             icon: @image-url("../assets/icons/scripts.svg");
             selected: root.active-panel == 2;
             activated => { root.select-panel(2); }
         }
         ActivityItem {
-            label: "Hardware";
+            label: root.labels[3];
             icon: @image-url("../assets/icons/hardware.svg");
             selected: root.active-panel == 3;
             activated => { root.select-panel(3); }
         }
         ActivityItem {
-            label: "Simulation";
+            label: root.labels[4];
             icon: @image-url("../assets/icons/simulation.svg");
             selected: root.active-panel == 4;
             activated => { root.select-panel(4); }
         }
         ActivityItem {
-            label: "PCB Designer";
+            label: root.labels[5];
             icon: @image-url("../assets/icons/pcb.svg");
             selected: root.active-panel == 5;
             activated => { root.select-panel(5); }
         }
         ActivityItem {
-            label: "Source Control";
+            label: root.labels[6];
             icon: @image-url("../assets/icons/git.svg");
             selected: root.active-panel == 6;
             activated => { root.select-panel(6); }
         }
         ActivityItem {
-            label: "Run & Debug";
+            label: root.labels[7];
             icon: @image-url("../assets/icons/debug.svg");
             selected: root.active-panel == 7;
             activated => { root.select-panel(7); }
         }
         ActivityItem {
-            label: "Extensions";
+            label: root.labels[8];
             icon: @image-url("../assets/icons/extensions.svg");
             selected: root.active-panel == 8;
             activated => { root.select-panel(8); }
@@ -105,7 +106,7 @@ export component ActivityBar inherits Rectangle {
         Rectangle { vertical-stretch: 1; background: transparent; }
 
         ActivityItem {
-            label: "Settings";
+            label: root.labels[9];
             icon: @image-url("../assets/icons/settings.svg");
             selected: root.active-panel == 9;
             activated => { root.select-panel(9); }

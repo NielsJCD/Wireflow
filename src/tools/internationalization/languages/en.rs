@@ -1,0 +1,47 @@
+use std::borrow::Cow;
+
+use super::Msg;
+
+pub fn translate(msg: Msg<'_>) -> Cow<'static, str> {
+    match msg {
+        Msg::Hello => "Hello, world!".into(),
+        Msg::Goodbye => "Goodbye!".into(),
+        Msg::ErrorFile(path) => format!("Error: Unable to open file '{path}'.").into(),
+        Msg::WindowSubtitle => "Development environment".into(),
+        Msg::Workspace => "Workspace".into(),
+        Msg::Console => "CONSOLE".into(),
+        Msg::Problems => "PROBLEMS".into(),
+        Msg::BuildOutput => "Build output will appear here.".into(),
+        Msg::Ready => "Ready".into(),
+        Msg::Explorer => "Explorer".into(),
+        Msg::Nodes => "Nodes".into(),
+        Msg::Scripts => "Scripts".into(),
+        Msg::Hardware => "Hardware".into(),
+        Msg::Simulation => "Simulation".into(),
+        Msg::PcbDesigner => "PCB Designer".into(),
+        Msg::SourceControl => "Source Control".into(),
+        Msg::RunDebug => "Run & Debug".into(),
+        Msg::Extensions => "Extensions".into(),
+        Msg::Settings => "Settings".into(),
+        Msg::ExplorerHeading => "EXPLORER".into(),
+        Msg::ExplorerMessage => "Project management".into(),
+        Msg::NodesHeading => "NODES".into(),
+        Msg::NodesMessage => "Node library".into(),
+        Msg::ScriptsHeading => "SCRIPTS".into(),
+        Msg::ScriptsMessage => "Script management".into(),
+        Msg::HardwareHeading => "HARDWARE".into(),
+        Msg::HardwareMessage => "Microcontroller management".into(),
+        Msg::SimulationHeading => "SIMULATION".into(),
+        Msg::SimulationMessage => "Virtual components".into(),
+        Msg::PcbDesignerHeading => "PCB DESIGNER".into(),
+        Msg::PcbDesignerMessage => "Electronic design".into(),
+        Msg::SourceControlHeading => "SOURCE CONTROL".into(),
+        Msg::SourceControlMessage => "Git management".into(),
+        Msg::RunDebugHeading => "RUN & DEBUG".into(),
+        Msg::RunDebugMessage => "Build and debugging".into(),
+        Msg::ExtensionsHeading => "EXTENSIONS".into(),
+        Msg::ExtensionsMessage => "Extension management".into(),
+        Msg::SettingsHeading => "SETTINGS".into(),
+        Msg::SettingsMessage => "Wireflow settings".into(),
+    }
+}

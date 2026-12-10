@@ -12,6 +12,15 @@ export component AppWindow inherits Window {
     property <int> active-panel: 0;
     property <bool> sidebar-open: true;
     property <length> sidebar-width: 250px;
+    in property <string> window-subtitle;
+    in property <string> workspace-title;
+    in property <string> console-title;
+    in property <string> problems-title;
+    in property <string> build-output;
+    in property <string> ready-label;
+    in property <[string]> activity-labels;
+    in property <[string]> sidebar-headings;
+    in property <[string]> sidebar-messages;
 
     function choose-panel(panel: int) {
         if (root.active-panel == panel && root.sidebar-open) {
@@ -45,7 +54,7 @@ export component AppWindow inherits Window {
                 Rectangle { horizontal-stretch: 1; background: transparent; }
 
                 Text {
-                    text: "Environnement de développement";
+                    text: root.window-subtitle;
                     color: #858585;
                     font-size: 12px;
                     vertical-alignment: center;
@@ -59,12 +68,15 @@ export component AppWindow inherits Window {
 
             ActivityBar {
                 active-panel: root.active-panel;
+                labels: root.activity-labels;
                 select-panel(panel) => { root.choose-panel(panel); }
             }
 
             if (root.sidebar-open) : Sidebar {
                 active-panel: root.active-panel;
                 sidebar-width: root.sidebar-width;
+                headings: root.sidebar-headings;
+                messages: root.sidebar-messages;
                 resize-requested(delta) => {
                     root.sidebar-width = min(450px, max(180px, root.sidebar-width + delta));
                 }
@@ -79,7 +91,7 @@ export component AppWindow inherits Window {
                     spacing: 10px;
 
                     Text {
-                        text: "Espace de travail";
+                        text: root.workspace-title;
                         color: #cccccc;
                         font-size: 16px;
                         font-weight: 600;
@@ -112,14 +124,14 @@ export component AppWindow inherits Window {
                         padding-left: 16px;
                         spacing: 20px;
                         Text {
-                            text: "CONSOLE";
+                            text: root.console-title;
                             color: #cccccc;
                             font-size: 11px;
                             font-weight: 700;
                             vertical-alignment: center;
                         }
                         Text {
-                            text: "PROBLÈMES";
+                            text: root.problems-title;
                             color: #858585;
                             font-size: 11px;
                             vertical-alignment: center;
@@ -131,7 +143,7 @@ export component AppWindow inherits Window {
                     vertical-stretch: 1;
                     background: transparent;
                     Text {
-                        text: "La sortie de compilation apparaîtra ici.";
+                        text: root.build-output;
                         x: 16px;
                         y: 16px;
                         color: #858585;
@@ -155,7 +167,7 @@ export component AppWindow inherits Window {
                 }
                 Rectangle { horizontal-stretch: 1; background: transparent; }
                 Text {
-                    text: "Prêt";
+                    text: root.ready-label;
                     color: #ffffff;
                     font-size: 11px;
                     vertical-alignment: center;
