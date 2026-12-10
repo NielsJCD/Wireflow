@@ -4,7 +4,20 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-slint = "1.12.1"
+slint = "1.19.1"
 
 [build-dependencies]
-slint-build = "1.12.1"
+slint-build = "1.19.1"
+
+[package.metadata.packager]
+product-name = "WireFlow"
+version = "0.1.0"
+identifier = "com.wireflow.app"
+before-packaging-command = "cargo build --release"
+out-dir = "target/release"
+icons = ["assets/icons/icon.png"]
+formats = ["deb", "appimage", "nsis"]
+resources = [{ src = "assets/icons", target = "icons" }]
+
+[package.metadata.packager.deb]
+depends = ["libxkbcommon0", "libxcb-cursor0", "libfontconfig1"]

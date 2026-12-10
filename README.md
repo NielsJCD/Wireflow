@@ -1,2 +1,9 @@
+![Description of the image](assets/banners/banner_wireflow.png)
+
 # Wireflow
-Le principe de ce projet serai de développer une application d’environnement de développement pour microcontrôleur via l’utilisation de nœuds.
+
+## Description
+
+The goal of this project is to develop a development environment application for microcontrollers using nodes.
+
+## ...
