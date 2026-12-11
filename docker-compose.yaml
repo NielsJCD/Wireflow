@@ -4,16 +4,19 @@ services:
     image: postgres:17
     restart: unless-stopped
     environment:
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      DB_NAME: ${DB_NAME}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "5434:5434"
+      - "5432:5432"
     volumes:
       - area_data:/var/lib/postgresql/data
-      - ./server/migrations/db_schema.temp.sql:/docker-entrypoint-initdb.d/001-area-schema.sql:ro
+      - ./database/database.sql:/docker-entrypoint-initdb.d/001-base.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${DB_USER}\" -d \"$${DB_NAME}\""]
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 10s
       timeout: 5s
       retries: 10
+
+volumes:
+  area_data:
