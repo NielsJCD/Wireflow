@@ -93,6 +93,7 @@ pub fn set_lang(lang: Language) {
 
 pub fn lang() -> Language {
     match CURRENT_LANG.load(Ordering::Relaxed) {
+        0 => Language::En,
         1 => Language::Fr,
         2 => Language::De,
         _ => Language::En,
