@@ -3,6 +3,10 @@ name = "wireflow"
 version = "0.1.0"
 edition = "2021"
 
+[[bin]]
+name = "wireflow"
+path = "app/src/main.rs"
+
 [dependencies]
 slint = "1.19.1"
 
