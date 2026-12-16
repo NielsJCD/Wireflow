@@ -1,7 +1,8 @@
 [package]
 name = "wireflow"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+build = "app/ui/build.rs"
 
 [[bin]]
 name = "wireflow"
