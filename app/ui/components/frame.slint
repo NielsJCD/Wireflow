@@ -1,0 +1,315 @@
+/* EPITECH, HUB Project, 2026
+** Niels Diab & Côme Girod
+** filename: frame.slint
+** description: Composants d'en-tête et de pied de page de l'application, présents en permanence
+*/
+
+// region Header
+
+struct MenuEntry { title: string, id: string }
+
+component WindowControl inherits Rectangle {
+    in property <string> icon: "";
+    in property <color> text-color: rgb(0, 128, 255);
+    callback clicked;
+
+    width: 40px;
+    height: 30px;
+    background: touch.pressed
+        ? text-color
+        : touch.has-hover
+            ? text-color.transparentize(0.5)
+            : transparent;
+    animate background { duration: 120ms; }
+
+    Text {
+        text: icon;
+        color: touch.has-hover || touch.pressed ? white : #d9e1e5;
+        font-size: 14px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+component HeaderMenu inherits Rectangle {
+    in property <string> text;
+    in property <[MenuEntry]> entries;
+    in property <bool> active;
+    callback clicked;
+    callback hovered;
+    callback picked(string);
+    callback dismissed;
+
+    property <bool> dropdown-hovered;
+
+    changed active => {
+        if (!self.active) { self.dropdown-hovered = false; }
+    }
+
+    horizontal-stretch: 0;
+    background: root.active || touch.has-hover ? #ffffff1a : transparent;
+
+    // Runs only while the menu is open and the pointer is on neither part
+    Timer {
+        interval: 80ms;
+        running: root.active && !touch.has-hover && !root.dropdown-hovered;
+        triggered => { root.dismissed(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+
+        Text {
+            text: root.text;
+            color: #d9e1e5;
+            font-size: 12px;
+            vertical-alignment: center;
+        }
+    }
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+        changed has-hover => {
+            if (self.has-hover) { root.hovered(); }
+        }
+    }
+
+    if root.active: Rectangle {
+        x: 0;
+        y: root.height;
+        width: 220px;
+        height: list.preferred-height;
+        background: #263238;
+        border-color: #3c4a52;
+        border-width: 1px;
+
+        TouchArea {
+            changed has-hover => { root.dropdown-hovered = self.has-hover; }
+
+            list := VerticalLayout {
+                padding: 4px;
+
+                for entry in root.entries: Rectangle {
+                    height: entry.title == "" ? 9px : 24px;
+                    background: entry.title != "" && item.has-hover ? #0080ff : transparent;
+
+                    if entry.title == "": Rectangle {
+                        height: 1px;
+                        background: #3c4a52;
+                    }
+
+                    Text {
+                        x: 8px;
+                        text: entry.title;
+                        color: #d9e1e5;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                    }
+
+                    item := TouchArea {
+                        enabled: entry.title != "";
+                        clicked => { root.picked(entry.id); }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component Header inherits Rectangle {
+    in property <string> title: "";
+    in property <bool> is-maximized: false;
+    callback minimize;
+    callback toggle-maximize;
+    callback close;
+    callback action(string);
+    height: 30px;
+
+    property <int> open-menu: 0;
+
+    function pick(id: string) {
+        root.open-menu = 0;
+        if (id == "file.exit") { root.close(); } else { root.action(id); }
+    }
+
+    HorizontalLayout {
+        Image {
+            source: @image-url("../assets/icons/logo_wireflow.svg");
+            width: 30px;
+        }
+
+        HeaderMenu {
+            text: "File";
+            active: root.open-menu == 1;
+            clicked => { root.open-menu = self.active ? 0 : 1; }
+            hovered => { if (root.open-menu != 0) { root.open-menu = 1; } }
+            dismissed => { root.open-menu = 0; }
+            picked(id) => { root.pick(id); }
+            entries: [
+                { title: "New project", id: "file.new" },
+                { title: "Open…", id: "file.open" },
+                { title: "Save", id: "file.save" },
+                { title: "Save as…", id: "file.save-as" },
+                { title: "", id: "" },
+                { title: "Export 3D model…", id: "file.export" },
+                { title: "", id: "" },
+                { title: "Exit", id: "file.exit" },
+            ];
+        }
+
+        HeaderMenu {
+            text: "Edit";
+            active: root.open-menu == 2;
+            clicked => { root.open-menu = self.active ? 0 : 2; }
+            hovered => { if (root.open-menu != 0) { root.open-menu = 2; } }
+            dismissed => { root.open-menu = 0; }
+            picked(id) => { root.pick(id); }
+            entries: [
+                { title: "Undo", id: "edit.undo" },
+                { title: "Redo", id: "edit.redo" },
+                { title: "", id: "" },
+                { title: "Duplicate node", id: "edit.duplicate" },
+                { title: "Delete node", id: "edit.delete" },
+            ];
+        }
+
+        HeaderMenu {
+            text: "View";
+            active: root.open-menu == 3;
+            clicked => { root.open-menu = self.active ? 0 : 3; }
+            hovered => { if (root.open-menu != 0) { root.open-menu = 3; } }
+            dismissed => { root.open-menu = 0; }
+            picked(id) => { root.pick(id); }
+            entries: [
+                { title: "Node editor", id: "view.nodes" },
+                { title: "3D preview", id: "view.preview" },
+                { title: "Reset camera", id: "view.reset-camera" },
+            ];
+        }
+
+        HeaderMenu {
+            text: "Run";
+            active: root.open-menu == 4;
+            clicked => { root.open-menu = self.active ? 0 : 4; }
+            hovered => { if (root.open-menu != 0) { root.open-menu = 4; } }
+            dismissed => { root.open-menu = 0; }
+            picked(id) => { root.pick(id); }
+            entries: [
+                { title: "Build model", id: "run.build" },
+                { title: "Test components", id: "run.test-components" },
+                { title: "Test code", id: "run.test-code" },
+            ];
+        }
+
+        HeaderMenu {
+            text: "Settings";
+            active: root.open-menu == 5;
+            clicked => { root.open-menu = self.active ? 0 : 5; }
+            hovered => { if (root.open-menu != 0) { root.open-menu = 5; } }
+            dismissed => { root.open-menu = 0; }
+            picked(id) => { root.pick(id); }
+            entries: [
+                { title: "Preferences…", id: "settings.preferences" },
+                { title: "Keyboard shortcuts…", id: "settings.shortcuts" },
+            ];
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+            WindowMoveArea { }
+        }
+
+        WindowControl {
+            icon: "w";
+            text-color: rgb(0, 192, 255);
+            clicked => { root.minimize(); }
+        }
+        WindowControl {
+            icon: "w";
+            text-color: rgb(0, 128, 255);
+            clicked => { root.toggle-maximize(); }
+        }
+        WindowControl {
+            icon: "w";
+            text-color: rgb(0, 64, 255);
+            clicked => { root.close(); }
+        }
+    }
+}
+
+// endregion Header
+// region Footer
+
+component StatusItem inherits Rectangle {
+    in property <string> text;
+    callback clicked;
+
+    horizontal-stretch: 0;
+    background: touch.pressed ? #ffffff33
+        : touch.has-hover ? #ffffff1a
+        : transparent;
+
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+
+        Text {
+            text: root.text;
+            color: #d9e1e5;
+            font-size: 12px;
+            vertical-alignment: center;
+        }
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component Footer inherits Rectangle {
+    in property <string> version: "0.1.0";
+    in property <string> branch: "main";
+    in property <int> errors: 0;
+    in property <int> warnings: 0;
+    in property <int> line: 1;
+    in property <int> column: 1;
+    in property <string> encoding: "UTF-8";
+
+    callback branch-clicked;
+    callback problems-clicked;
+    callback version-clicked;
+
+    height: 22px;
+
+    // TODO: utiliser des SVG pour les icônes et connecter l'état Git au code Rust à la fin du projet.
+    HorizontalLayout {
+        StatusItem {
+            text: "⎇ " + root.branch;
+            clicked => { root.branch-clicked(); }
+        }
+        StatusItem {
+            text: "✕ \{root.errors}  ⚠ \{root.warnings}";
+            clicked => { root.problems-clicked(); }
+        }
+
+        Rectangle { horizontal-stretch: 1; }
+
+        StatusItem { text: "Ln \{root.line}, Col \{root.column}"; }
+        StatusItem { text: root.encoding; }
+        StatusItem {
+            text: "v" + root.version;
+            clicked => { root.version-clicked(); }
+        }
+    }
+}
+
+// endregion Footer

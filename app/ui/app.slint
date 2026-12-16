@@ -1,0 +1,47 @@
+/* EPITECH, HUB Project, 2026
+** Niels Diab & Côme Girod
+** filename: app.slint
+** description: Point d'entrée de l'interface, avec l'en-tête, le pied de page et la page de base sur laquelle les autres pages seront intégrées
+*/
+
+import { Header, Footer } from "components/frame.slint";
+
+export component App inherits Window {
+    no-frame: true;
+    resize-border-width: 8px;
+    min-width: 400px;
+    min-height: 300px;
+    preferred-width: 800px;
+    preferred-height: 800px;
+    background: black;
+
+    VerticalLayout {
+        Header {
+            z: 1;
+            title: "Wireflow";
+            is-maximized: root.maximized;
+            minimize => { root.minimized = true; }
+            toggle-maximize => { root.maximized = !root.maximized; }
+            close => { root.close(); }
+            action(id) => { debug(id); }
+        }
+
+        HorizontalLayout {
+            // Intégrer la page de base, puis les pages d'accueil et de développement.
+            padding-left: 4px;
+            padding-right: 4px;
+            padding-bottom: 1px;
+            padding-top: 1px;
+            Rectangle {
+                background: #ffffff1a;
+                border-radius: 5px;
+            }
+        }
+
+        Footer {
+            version: "0.1.0";
+            branch: "main";
+            version-clicked => { debug("version clicked"); }
+        }
+    }
+}
