@@ -5,8 +5,12 @@
 */
 
 import { Header, Footer } from "components/frame.slint";
+import { SplashOverlay } from "components/intro-animation.slint";
+import { Base } from "pages/base.slint";
 
 export component App inherits Window {
+    title: "Wireflow";
+    icon: @image-url("assets/icons/logo-wireflow.svg");
     no-frame: true;
     resize-border-width: 8px;
     min-width: 400px;
@@ -15,7 +19,21 @@ export component App inherits Window {
     preferred-height: 800px;
     background: black;
 
+    property <bool> splash-finished: false;
+
+    if !root.splash-finished : SplashOverlay {
+        logo: @image-url("assets/icons/logo-wireflow.svg");
+        glow-color: rgb(0, 225, 255);
+        finished => {
+            root.splash-finished = true;
+        }
+    }
     VerticalLayout {
+        opacity: root.splash-finished ? 1 : 0;
+        animate opacity {
+            duration: 750ms;
+            easing: ease-out;
+        }
         Header {
             z: 1;
             title: "Wireflow";
@@ -25,7 +43,6 @@ export component App inherits Window {
             close => { root.close(); }
             action(id) => { debug(id); }
         }
-
         HorizontalLayout {
             // Intégrer la page de base, puis les pages d'accueil et de développement.
             padding-left: 4px;

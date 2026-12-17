@@ -1,0 +1,84 @@
+export component SplashOverlay inherits Rectangle {
+    in property <image> logo;
+    in property <color> glow-color: #d4af37;
+    callback finished();
+
+    property <int> stage: 0;
+    property <bool> pass: false;
+
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    opacity: root.stage == 2 ? 0.0 : 1.0;
+
+    animate opacity {
+        duration: 650ms;
+        easing: ease-in-out;
+    }
+
+    TouchArea {
+        clicked => {
+            root.pass = true;
+            root.stage = 2;
+        }
+    }
+
+    Rectangle {
+        width: 240px;
+        height: 240px;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+
+        Rectangle {
+            width: 220px;
+            height: 220px;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            border-radius: self.width / 2;
+            background: @radial-gradient(
+                circle,
+                root.glow-color.with-alpha(0.45) 0%,
+                root.glow-color.with-alpha(0.12) 45%,
+                transparent 72%
+            );
+            opacity: root.stage >= 1 ? 1.0 : 0.0;
+
+            animate opacity {
+                duration: 900ms;
+                delay: 150ms;
+                easing: ease-out;
+            }
+        }
+
+        Image {
+            source: root.logo;
+            width: root.stage >= 1 ? 180px : 160px;
+            height: root.stage >= 1 ? 180px : 160px;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            opacity: root.stage >= 1 ? 1.0 : 0.0;
+
+            animate opacity, width, height {
+                duration: 750ms;
+                easing: ease-out;
+            }
+        }
+    }
+
+    Timer {
+        interval: root.pass ? 650ms : (root.stage == 0 ? 250ms : root.stage == 1 ? 1800ms : 700ms);
+        triggered => {
+            if (root.pass) {
+                self.running = false;
+                root.finished();
+            } else if (root.stage == 0) {
+                root.stage = 1;
+            } else if (root.stage == 1) {
+                root.stage = 2;
+            } else {
+                self.running = false;
+                root.finished();
+            }
+        }
+    }
+}

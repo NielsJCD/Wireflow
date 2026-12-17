@@ -142,7 +142,7 @@ export component Header inherits Rectangle {
 
     HorizontalLayout {
         Image {
-            source: @image-url("../assets/icons/logo_wireflow.svg");
+            source: @image-url("../assets/icons/logo-wireflow.svg");
             width: 30px;
         }
 
@@ -276,7 +276,7 @@ component StatusItem inherits Rectangle {
 }
 
 export component Footer inherits Rectangle {
-    in property <string> version: "0.1.0";
+    in property <string> version: "0.0.0.0";
     in property <string> branch: "main";
     in property <int> errors: 0;
     in property <int> warnings: 0;
@@ -306,7 +306,7 @@ export component Footer inherits Rectangle {
         StatusItem { text: "Ln \{root.line}, Col \{root.column}"; }
         StatusItem { text: root.encoding; }
         StatusItem {
-            text: "v" + root.version;
+            text: "V-" + root.version;
             clicked => { root.version-clicked(); }
         }
     }
